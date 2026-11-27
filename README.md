@@ -34,6 +34,21 @@ grep -rl app.camdeck.CamDeck --exclude-dir=build --exclude-dir=.build . \
   | xargs sed -i '' 's/app\.camdeck\.CamDeck/com.yourname.CamDeck/g'
 ```
 
+## Install on another Mac
+
+```bash
+scripts/package-dmg.sh   # builds dist/CamDeck-1.0.dmg
+```
+
+This builds a universal installer (Apple silicon and Intel, macOS 14 or later) that any Mac
+can open. On the other Mac, drag CamDeck to Applications and open it. Because the app isn't
+notarized, macOS asks once: click Done, then **Open Anyway** in System Settings → Privacy
+& Security. The DMG includes these steps in a short note.
+
+The installer leaves out CamDeck Camera, because macOS only installs camera extensions from
+other developers when they're signed with Developer ID and notarized. To get the virtual
+camera on another Mac, build CamDeck there with `scripts/build-app.sh --install`.
+
 ## What it does
 
 **Zoom and framing**

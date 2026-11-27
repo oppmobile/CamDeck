@@ -10,8 +10,15 @@ struct VirtualCameraPanel: View {
         let virtual = model.virtualCamera
         Form {
             Section {
-                StatusRow(state: virtual.installState, isLive: virtual.isConsumerActive, isAvailable: virtual.isAvailable)
-                actions(virtual)
+                if virtual.hasExtensionInBundle || virtual.isAvailable {
+                    StatusRow(state: virtual.installState, isLive: virtual.isConsumerActive, isAvailable: virtual.isAvailable)
+                    actions(virtual)
+                } else {
+                    Label("Not included in this copy", systemImage: "circle.dashed")
+                        .foregroundStyle(.secondary)
+                        .font(.headline)
+                    Note("CamDeck Camera needs Apple's Developer ID signing, so this build leaves it out. Build CamDeck with scripts/build-app.sh on a Mac with Xcode and an Apple Developer account to include it. Hardware settings you change here still apply in every app.")
+                }
             } header: {
                 Text("CamDeck Camera")
             } footer: {
