@@ -1,0 +1,12 @@
+# Build output (signed apps, provisioning profiles and entitlements stay local)
+/build/
+/.build/
+DerivedData/
+*.xcarchive
+
+# SwiftPM and Xcode per-user state
+/.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+.DS_Store
